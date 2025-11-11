@@ -1,3 +1,5 @@
+const toCamelCase = require('./few_shot_prompt');
+
 // few_shot_prompt.js
 
 /**

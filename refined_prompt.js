@@ -25,7 +25,7 @@
  *   toCamelCase('SCREEN_NAME')   // -> 'screenName'
  *   toCamelCase('mobile-number') // -> 'mobileNumber'
  *   toCamelCase('AWS')           // -> 'AWS'      (preserved acronym)
- *   toCamelCase('API_response')  // -> 'APIResponse'
+ *   toCamelCase('API_response')  // -> 'apiResponse'
  *   toCamelCase('2FA required')  // -> '2FARequired'
  *   toCamelCase('')              // -> ''
  *
@@ -59,7 +59,7 @@
  *   toDotCase('SCREEN_NAME')   // -> 'screen.name'
  *   toDotCase('mobile-number') // -> 'mobile.number'
  *   toDotCase('AWS region')    // -> 'AWS.region' (acronym preserved)
- *   toDotCase('API_response')  // -> 'API.response'
+ *   toDotCase('API_response')  // -> 'api.response'
  *   toDotCase('')              // -> ''
  *
  * @function toDotCase
@@ -67,16 +67,14 @@
  * @returns {string} The converted dot.case string (or empty string for blank inputs).
  * @throws {TypeError} If `input` is null, undefined, or not of type "string".
  */
-function toDotCase(input) {
+function toCamelCase(input) {
     if (typeof input !== 'string') {
-        const received = input === null ? 'null' : String(typeof input);
-        throw new TypeError(`toDotCase expects a string input; received ${received}`);
+        throw new TypeError('toCamelCase expects a string');
     }
 
     const trimmed = input.trim();
     if (trimmed === '') return '';
 
-    // Split on any sequence of ASCII non-alphanumeric chars
     const parts = trimmed.split(/[^A-Za-z0-9]+/).filter(Boolean);
     if (parts.length === 0) return '';
 
@@ -84,12 +82,14 @@ function toDotCase(input) {
     const isNumeric = (tok) => /^[0-9]+$/.test(tok);
 
     return parts
-        .map((part) => {
+        .map((part, idx) => {
             if (isNumeric(part)) return part;
             if (isAcronym(part)) return part;
-            return part.toLowerCase();
+            const lower = part.toLowerCase();
+            if (idx === 0) return lower;
+            return lower.charAt(0).toUpperCase() + lower.slice(1);
         })
-        .join('.');
+        .join('');
 }
 
 function toCamelCase(input) {
